@@ -32,3 +32,8 @@ Kibana имеет достаточное количество шаблонов �
 
 # Demo
 Для более плотного ознакомления с кибаной и ее возможностями можно воспользоваться демо-контуром, доступным [онлайн](https://demo.elastic.co/app/kibana#/dashboard/welcome_dashboard). Кроме просмотра готовых визуализаций и метрик можно попробовать свои.
+
+# Дополнительные источники
+1. [Wiki с национальной библиотеки им. Н.Э. Баумана](https://ru.bmstu.wiki/Elastic_Kibana)
+2. [Kibana features](https://www.elastic.co/kibana/features)
+3. [Kibana Guide](https://www.elastic.co/guide/en/kibana/current/index.html)
