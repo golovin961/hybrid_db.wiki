@@ -20,7 +20,8 @@ Dash позволяет:
 
 # Metrics
 Kibana имеет достаточное количество шаблонов для сбора метрик и логов из коробки, которые легко и непринужденно можно встроить и настроить под себя.
-![data_kibana](images/data_kibana.png)
+![data_kibana](https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt965d60b5f6a4003c/5ca68066154fe31d3366fa06/kibana-homepage.jpg)
+
 В нашем случае будет достаточно настроить сбор метрик хотя бы с самого Elasticsearch. Это позволит визуализировать состояние самих нод кластера (JVM Heap, CPU, System load, etc), а также состояние индексов и документов (indexing rate, searching rate, etc). Подробно об этом написано [здесь](https://www.elastic.co/guide/en/kibana/current/elasticsearch-metrics.html).
 
 
