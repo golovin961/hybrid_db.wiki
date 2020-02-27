@@ -19,6 +19,9 @@ Dash позволяет:
 Так же там можно настраивать свои шаблоны индексов, устанавливать время в фильтре, писать на [KQL](https://www.elastic.co/guide/en/kibana/current/kuery-query.html) запросы для поиска, добавлять и удалять field-ы, сохранять в csv выборку данных и пр.
 
 # Metrics
+Kibana имеет достаточное количество шаблонов для сбора метрик и логов из коробки, которые легко и непринужденно можно встроить и настроить под себя.
+![data_kibana](images/data_kibana.png)
+В нашем случае будет достаточно настроить сбор метрик хотя бы с самого Elasticsearch. Это позволит визуализировать состояние самих нод кластера (JVM Heap, CPU, System load, etc), а также состояние индексов и документов (indexing rate, searching rate, etc). Подробно об этом написано [здесь](https://www.elastic.co/guide/en/kibana/current/elasticsearch-metrics.html).
 
 
 
