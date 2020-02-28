@@ -35,8 +35,8 @@ Elasticsearch также может быть без схемы (schema-less) - �
 Описание index API подробно описано [здесь](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices.html).
 Описание document API - [тут](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs.html).
 
-
-
+# Интеграция с Apache Spark, Spark Streaming, Spark SQL.
+Elasticsearch-hadoop предлагает готовое решение для взаимодействия, подробное описание описано [тут](https://www.elastic.co/guide/en/elasticsearch/hadoop/master/spark.html), а именно каким образом записывать данные в elasticsearch, в зависимости от их типа. Как производить чтение данных из elasticsearch.
 
 
 
