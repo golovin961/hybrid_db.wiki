@@ -78,14 +78,14 @@ DataFrame предоставляет предметно-ориентирован
     sqlDF.show();
 
 ***
-## Источники
+# Источники
 * [Spark SQL, DataFrames and Datasets Guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
 * [Spark SQL](https://ru.bmstu.wiki/Spark_SQL)
 * [Spark SQL](https://databricks.com/glossary/what-is-spark-sql)
 * [Spark SQL - Introduction](https://www.tutorialspoint.com/spark_sql/spark_sql_introduction.htm)
 
 ***
-## useful links
+# useful links
 * [How to use Spark SQL: A hands-on tutorial](https://opensource.com/article/19/3/apache-spark-and-dataframes-tutorial)
 * [Scaling relational databases with Apache Spark SQL and DataFrames](https://opensource.com/article/19/3/sql-scale-apache-spark-sql-and-dataframes)
 
