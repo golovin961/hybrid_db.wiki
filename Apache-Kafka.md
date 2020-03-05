@@ -38,10 +38,17 @@ Apache Kafka + Spark Streaming – одна из наилучших комбин
 
 # Источники
 [Apache Kafka: обзор](https://habr.com/ru/company/piter/blog/352978/)
+
 [Начало работы с Apache Kafka](https://riptutorial.com/ru/apache-kafka)
+
 [Apache Kafka](https://github.com/apache/kafka)
+
 [Официальный сайт](http://kafka.apache.org/)
+
 [Конспект](https://habr.com/ru/post/354486/)
+
 [Интеграция Apache Spark SQL и Apache Kafka](https://habr.com/ru/company/piter/blog/417123/)
+
 [Способа интеграции Big Data систем](https://www.bigdataschool.ru/bigdata/kafka-spark-streaming-integration-big-data.html)
+
 [Интеграция](https://coderlessons.com/tutorials/bolshie-dannye-i-analitika/vyuchit-apache-kafka/apache-kafka-integratsiia-s-iskroi)
