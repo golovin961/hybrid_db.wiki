@@ -41,6 +41,8 @@
 **Граф** — это коллекция узлов, которые соединяются ребрами. Вы можете использовать базу данных графов для иерархических или взаимосвязанных данных. Такие данные можно обрабатывать с помощью API GraphX в Apache Spark.
 ### Обработка SQL и структурированных данных с помощью Spark SQL
 Для работы со структурированными (форматированными) данными в приложении Spark можно использовать SQL-запросы с помощью Spark SQL. [Подробнее](https://github.com/golovin961/hybrid_db/wiki/Spark-SQL)
+
+![spark_components](https://miro.medium.com/max/561/0*bvK44gaNIK763gl3.jpg)
 ## Архитектура Apache Spark
 Для Apache Spark при использовании архитектуры "основной-рабочий", предусмотрено три основных компонента: драйвер, исполнители и диспетчер кластера.
 ![Архитектура SPARK](https://docs.microsoft.com/ru-ru/dotnet/spark/media/spark-architecture.png)
@@ -59,3 +61,5 @@
 * [Введение в Apache Spark](https://habr.com/ru/company/mlclass/blog/250811/)
 * [Знакомство с Apache Spark](https://habr.com/ru/company/piter/blog/276675/)
 * [Зачем разработчикам нужен Apache Spark](https://proglib.io/p/apache-spark/)
+
+[Create your first ETL Pipeline in Apache Spark and Python](https://towardsdatascience.com/create-your-first-etl-pipeline-in-apache-spark-and-python-ec3d12e2c169)
