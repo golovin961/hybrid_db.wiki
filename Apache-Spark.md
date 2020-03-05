@@ -93,7 +93,7 @@ Spark поддерживает следующие менеджеры ресур�
 * **Kubernetes** - система с открытым исходным кодом для автоматизации развертывания, масштабирования и управления контейнерными приложениями.
 
 ***
-## Источники
+# Источники
 * [Что такое Apache Spark?](https://docs.microsoft.com/ru-ru/dotnet/spark/what-is-spark)
 * [Apache Spark](https://ru.wikipedia.org/wiki/Apache_Spark)
 * [Apache Spark: что там под капотом?](https://habr.com/ru/post/251507/)
