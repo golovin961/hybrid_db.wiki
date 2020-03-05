@@ -23,9 +23,7 @@ Kafka гарантирует, что все сообщения в предела
 Так устроен поток данных
 
 
-https://habr.com/ru/company/piter/blog/417123/
-https://www.bigdataschool.ru/bigdata/kafka-spark-streaming-integration-big-data.html
-https://coderlessons.com/tutorials/bolshie-dannye-i-analitika/vyuchit-apache-kafka/apache-kafka-integratsiia-s-iskroi
+
 
 Apache Kafka + Spark Streaming – одна из наилучших комбинаций для создания приложений, работающих в реальном времени. В этой статье мы подробно обсудим детали такой интеграции. Кроме того, мы рассмотрим пример со Spark Streaming-Kafka. Затем обсудим «подход с получателем» и вариант непосредственной интеграции Kafka и Spark Streaming. Итак, приступим к интеграции Kafka и Spark Streaming.
 
@@ -37,3 +35,13 @@ Apache Kafka + Spark Streaming – одна из наилучших комбин
 
 Эффективность за счет отсутствия двойного реплицирования. В случае с получателями для исключения рисков потери данных используется хранение информации в журнале опережающей записи (WAL). Прямая интеграция Kafka – Spark Streaming в случаае сбоев и отказов системы предполагает непосредственное восстановление информации прямо из кластера Кафка.
 Исключение дублирования сообщений за счет стратегии «строго однократная доставка» — считываемые фрагменты отслеживаются в Kafka – Spark Streaming с помощью механизмов контрольных точек (checkpoints), устраняя несогласованность между Spark Streaming и Zookeeper/Kafka. Таким образом, даже при отказах системы, Spark Streaming получает каждую запись строго однократно. Отметим, что в этом случае нужна гарантия атомарности транзакции, когда во внешнем хранилище (HDFS, HBase, S3 и других сторонних системах хранения информации) сохраняются сами результаты и смещения топика Кафка. Автоматически эти смещения (offset) в Zookeeper не обновляются, поэтому требуется самостоятельно обращаться к каждому пакету, обновляя Зукипер
+
+# Источники
+[Apache Kafka: обзор](https://habr.com/ru/company/piter/blog/352978/)
+[Начало работы с Apache Kafka](https://riptutorial.com/ru/apache-kafka)
+[Apache Kafka](https://github.com/apache/kafka)
+[Официальный сайт](http://kafka.apache.org/)
+[Конспект](https://habr.com/ru/post/354486/)
+[Интеграция Apache Spark SQL и Apache Kafka](https://habr.com/ru/company/piter/blog/417123/)
+[Способа интеграции Big Data систем](https://www.bigdataschool.ru/bigdata/kafka-spark-streaming-integration-big-data.html)
+[Интеграция](https://coderlessons.com/tutorials/bolshie-dannye-i-analitika/vyuchit-apache-kafka/apache-kafka-integratsiia-s-iskroi)
