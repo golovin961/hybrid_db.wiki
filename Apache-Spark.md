@@ -103,4 +103,4 @@ Spark поддерживает следующие менеджеры ресур�
 
 * [Create your first ETL Pipeline in Apache Spark and Python](https://towardsdatascience.com/create-your-first-etl-pipeline-in-apache-spark-and-python-ec3d12e2c169)
 * [ETL](https://ru.wikipedia.org/wiki/ETL)
-* [https://dzone.com/articles/example-of-etl-application-using-apache-spark-and](https://dzone.com/articles/example-of-etl-application-using-apache-spark-and)
+* [Example of ETL Application Using Apache Spark and Hive](https://dzone.com/articles/example-of-etl-application-using-apache-spark-and)
