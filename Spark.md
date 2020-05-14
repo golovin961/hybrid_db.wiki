@@ -77,12 +77,46 @@ DataFrame предоставляет предметно-ориентирован
     Dataset<Row> sqlDF = spark.sql("SELECT * FROM people");
     sqlDF.show();
 
+# Spark Streaming
+**Spark Streaming** - расширение Spark API, обеспечивает масштабируемую высокопроизводительную отказоустойчивую обработку потоков данных. Данные могут поступать из многих источников (Кафка, Flume, Kinesis...) и могут быть обработаны с использованием сложных алгоритмов, выраженных с функциями высокого уровня как map, reduce, join и window. Обработанные данные можно отправить в файловые системы, базы данных. Возможно применять алгоритмы машинного обучения и обработки графиков Spark к потокам данных.
+![Spark Streaming ](https://spark.apache.org/docs/latest/img/streaming-arch.png)
+Внутренне это работает следующим образом. Spark Streaming получает входные потоки данных и делит данные на пакеты, которые затем обрабатываются механизмом Spark для генерации окончательного потока результатов в пакетах. 
+![cells](https://spark.apache.org/docs/latest/img/streaming-flow.png)
+Spark Streaming предоставляет высокоуровневую абстракцию, называемую дискретизированным потоком или DStream , которая представляет непрерывный поток данных. DStreams могут быть созданы либо из входных потоков данных из таких источников, как Kafka, Flume и Kinesis, либо путем применения высокоуровневых операций к другим DStreams. Внутри DStream представлен как последовательность RDD.
+Точка входа - **JavaStreamingContext**. Пример:
+// Create a local StreamingContext with two working thread and batch interval of 1 second
+SparkConf conf = new SparkConf().setMaster("local[2]").setAppName("NetworkWordCount");
+JavaStreamingContext jssc = new JavaStreamingContext(conf, Durations.seconds(1));
+// Create a DStream that will connect to hostname:port, like localhost:9999
+JavaReceiverInputDStream<String> lines = jssc.socketTextStream("localhost", 9999);
+// Split each line into words
+JavaDStream<String> words = lines.flatMap(x -> Arrays.asList(x.split(" ")).iterator());
+// Count each word in each batch
+JavaPairDStream<String, Integer> pairs = words.mapToPair(s -> new Tuple2<>(s, 1));
+JavaPairDStream<String, Integer> wordCounts = pairs.reduceByKey((i1, i2) -> i1 + i2);
+
+// Print the first ten elements of each RDD generated in this DStream to the console
+wordCounts.print();
+jssc.start();              // Start the computation
+jssc.awaitTermination();   // Wait for the computation to terminate
+
+
+# TERMINAL 1:
+# Running Netcat
+
+$ nc -lk 9999
+
+hello world
+...
+
 ***
 # Источники
 * [Spark SQL, DataFrames and Datasets Guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
 * [Spark SQL](https://ru.bmstu.wiki/Spark_SQL)
 * [Spark SQL](https://databricks.com/glossary/what-is-spark-sql)
 * [Spark SQL - Introduction](https://www.tutorialspoint.com/spark_sql/spark_sql_introduction.htm)
+
+* [Руководство по программированию Spark Streaming](https://spark.apache.org/docs/latest/streaming-programming-guide.html)
 
 ***
 # useful links
