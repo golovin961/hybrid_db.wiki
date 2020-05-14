@@ -84,30 +84,43 @@ DataFrame предоставляет предметно-ориентирован
 ![cells](https://spark.apache.org/docs/latest/img/streaming-flow.png)
 Spark Streaming предоставляет высокоуровневую абстракцию, называемую дискретизированным потоком или DStream , которая представляет непрерывный поток данных. DStreams могут быть созданы либо из входных потоков данных из таких источников, как Kafka, Flume и Kinesis, либо путем применения высокоуровневых операций к другим DStreams. Внутри DStream представлен как последовательность RDD.
 Точка входа - **JavaStreamingContext**. Пример:
-// Create a local StreamingContext with two working thread and batch interval of 1 second
-SparkConf conf = new SparkConf().setMaster("local[2]").setAppName("NetworkWordCount");
-JavaStreamingContext jssc = new JavaStreamingContext(conf, Durations.seconds(1));
-// Create a DStream that will connect to hostname:port, like localhost:9999
-JavaReceiverInputDStream<String> lines = jssc.socketTextStream("localhost", 9999);
-// Split each line into words
-JavaDStream<String> words = lines.flatMap(x -> Arrays.asList(x.split(" ")).iterator());
-// Count each word in each batch
-JavaPairDStream<String, Integer> pairs = words.mapToPair(s -> new Tuple2<>(s, 1));
-JavaPairDStream<String, Integer> wordCounts = pairs.reduceByKey((i1, i2) -> i1 + i2);
+    // Create a local StreamingContext with two working thread and batch interval of 1 second
+    SparkConf conf = new SparkConf().setMaster("local[2]").setAppName("NetworkWordCount");
+    JavaStreamingContext jssc = new JavaStreamingContext(conf, Durations.seconds(1));
+    // Create a DStream that will connect to hostname:port, like localhost:9999
+    JavaReceiverInputDStream<String> lines = jssc.socketTextStream("localhost", 9999);
+    // Split each line into words
+    JavaDStream<String> words = lines.flatMap(x -> Arrays.asList(x.split(" ")).iterator());
+    // Count each word in each batch
+    JavaPairDStream<String, Integer> pairs = words.mapToPair(s -> new Tuple2<>(s, 1));
+    JavaPairDStream<String, Integer> wordCounts = pairs.reduceByKey((i1, i2) -> i1 + i2);
 
-// Print the first ten elements of each RDD generated in this DStream to the console
-wordCounts.print();
-jssc.start();              // Start the computation
-jssc.awaitTermination();   // Wait for the computation to terminate
+    // Print the first ten elements of each RDD generated in this DStream to the console
+    wordCounts.print();
+    jssc.start();              // Start the computation
+    jssc.awaitTermination();   // Wait for the computation to terminate
 
+Результат:
+    # TERMINAL 1:
+    # Running Netcat
 
-# TERMINAL 1:
-# Running Netcat
+    $ nc -lk 9999
 
-$ nc -lk 9999
-
-hello world
-...
+    hello world
+    ...
+Что произошло:
+Созданы объект JavaStreamingContext и локальный StreamingContext с двумя потоками.
+С помощью StreamingContext создан DStream, который представляет потоковые данные из источника TCP, указанного как имя хоста (localhost) и порт (9999). Этот DStream представляет поток данных, которые будут получены от сервера данных. Каждая запись в этом потоке представляет собой строку текста. Затем строки разбиваются по пробелам на слова, flatMap является операцией DStream, которая создает новый DStream путем создания нескольких новых записей из каждой записи в исходном DStream. В этом случае каждая строка будет разбита на несколько слов, и поток слов будет представлен как words DStream. 
+Далее мы хотим посчитать эти слова. Далее wordsDStream преобразуется (преобразование один в один) в DStream (word, 1)пар с использованием объекта PairFunction . Затем оно уменьшается, чтобы получить частоту слов в каждом пакете данных, используя объект Function2 . Наконец, word Counts.print()будет напечатано несколько отсчетов, генерируемых каждую секунду.
+В одном терминале старт командой $ nc -lk 9999
+Результаты для второго терминала:
+     $ ./bin/run-example streaming.JavaNetworkWordCount localhost 9999
+     ...
+     -------------------------------------------
+     Time: 1357008430000 ms
+     -------------------------------------------
+     (hello,1)
+     (world,1)
 
 ***
 # Источники
